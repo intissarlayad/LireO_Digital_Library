@@ -1,7 +1,7 @@
 <div align="center">
 
-  <h1> LireO </h1>
-  <p><strong>Système de Gestion de Bibliothèque Universitaire — Full Stack</strong></p>
+  <h1>LireO</h1>
+  <p><strong>University Library Management System — Full Stack</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php&logoColor=white" />
@@ -10,95 +10,100 @@
     <img src="https://img.shields.io/badge/Apache-2.4+-CA2136?style=flat-square&logo=apache&logoColor=white" />
     <img src="https://img.shields.io/badge/Version-1.0.0-28a745?style=flat-square" />
     <img src="https://img.shields.io/badge/License-Open_Source-blue?style=flat-square" />
-    <img src="https://img.shields.io/badge/Status-✅_Complet-success?style=flat-square" />
+    <img src="https://img.shields.io/badge/Status-Complete-success?style=flat-square" />
   </p>
 
   <p>
-    <em>Application web complète pour la gestion intelligente d'une bibliothèque universitaire — prêts, réservations, catalogue et administration en un seul endroit.</em>
+    <em>A complete web application for intelligent university library management — loans, reservations, catalogue, and administration in one place.</em>
   </p>
 
   <p>
-    <b>Fichiers PHP :</b> 22 &nbsp;•&nbsp; <b>Tables BD :</b> 10 &nbsp;•&nbsp; <b>API Endpoints :</b> 8+ &nbsp;•&nbsp; <b>Lignes de code :</b> ~3 500+
+    <b>PHP Files:</b> 22 &nbsp;•&nbsp;
+    <b>DB Tables:</b> 10 &nbsp;•&nbsp;
+    <b>API Endpoints:</b> 8+ &nbsp;•&nbsp;
+    <b>Lines of Code:</b> ~3,500+
   </p>
 
 </div>
 
 ---
 
-## 📋 Table des Matières
+## Table of Contents
 
-1. [Vue d'ensemble](#-vue-densemble)
-2. [Fonctionnalités](#-fonctionnalités)
-3. [Architecture](#-architecture-du-projet)
-4. [Base de Données](#-base-de-données)
-5. [Sécurité](#-sécurité)
-6. [Installation](#-installation-rapide)
-7. [Utilisation](#-utilisation)
-8. [Technologies](#-technologies-utilisées)
-9. [Dépannage](#-dépannage)
-10. [Roadmap](#-roadmap)
-
----
-
-## 🎯 Vue d'ensemble
-
-Les bibliothèques universitaires souffrent souvent d'une gestion manuelle fastidieuse : fichiers Excel statiques, suivi des prêts sur papier, et aucune visibilité en temps réel sur le catalogue.
-
-**MaBibliothèque** est une application web production-ready qui digitalise entièrement la gestion d'une bibliothèque universitaire. Elle expose une interface dédiée pour les administrateurs (CRUD complet, tableau de bord statistique, gestion des prolongations) et un espace étudiant intuitif (recherche, emprunt, réservation, historique), le tout sécurisé par un système d'authentification robuste basé sur BCRYPT et PDO.
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [Database](#database)
+5. [Security](#security)
+6. [Getting Started](#getting-started)
+7. [Usage](#usage)
+8. [Stack](#stack)
+9. [Troubleshooting](#troubleshooting)
+10. [Roadmap](#roadmap)
 
 ---
 
-## ✨ Fonctionnalités
+## Overview
 
-### 🔐 Authentification & Contrôle d'accès
-- Connexion sécurisée avec hachage **BCRYPT**
-- Gestion de sessions PHP sécurisées
-- **RBAC** — Contrôle d'accès basé sur les rôles (Admin / Étudiant)
-- Workflow d'activation de compte étudiant par l'admin
+University libraries often suffer from tedious manual management — static Excel files, paper-based loan tracking, and no real-time visibility over the catalogue.
 
-### 👨‍💼 Espace Administrateur
-| Fonctionnalité | Détail |
+**LireO** is a production-ready web application that fully digitalises university library management. It exposes a dedicated interface for administrators (full CRUD, statistical dashboard, extension management) and an intuitive student space (search, borrowing, reservation, history) — all secured by a robust authentication system built on BCRYPT and PDO.
+
+---
+
+## Features
+
+### Authentication & Access Control
+- Secure login with **BCRYPT** password hashing
+- Secure PHP session management
+- **RBAC** — Role-Based Access Control (Admin / Student)
+- Student account activation workflow managed by admin
+
+### Admin Space
+
+| Feature | Detail |
 |---|---|
-| **Tableau de bord** | Statistiques en temps réel (livres, prêts, étudiants) |
-| **Gestion étudiants** | Créer, modifier, supprimer, activer les comptes |
-| **Gestion livres** | CRUD complet + gestion des catégories |
-| **Gestion prêts** | Enregistrement des retours |
-| **Prolongations** | Approuver ou refuser les demandes |
+| Dashboard | Real-time statistics (books, loans, students) |
+| Student management | Create, edit, delete, and activate accounts |
+| Book management | Full CRUD + category management |
+| Loan management | Record returns and track active loans |
+| Extensions | Approve or reject student extension requests |
 
-### 🧑‍🎓 Espace Étudiant
-| Fonctionnalité | Détail |
+### Student Space
+
+| Feature | Detail |
 |---|---|
-| **Recherche** | Par titre, auteur ou catégorie |
-| **Emprunt** | Immédiat si le livre est disponible (14 jours) |
-| **Réservation** | File d'attente automatique si indisponible |
-| **Historique** | Tous les emprunts passés consultables |
-| **Profil** | Modification des données personnelles |
+| Search | By title, author, or category |
+| Borrow | Immediate if the book is available (14-day period) |
+| Reserve | Automatic queue if the book is unavailable |
+| History | All past loans accessible at any time |
+| Profile | Edit personal information |
 
 ---
 
-## 🏗️ Architecture du Projet
+## Architecture
 
 ```
 bib_full_project/
 ├── public/
-│   ├── index.php               # Redirection principale
-│   ├── login.php               # Connexion
-│   ├── register.php            # Inscription / Activation
-│   ├── logout.php              # Déconnexion
-│   ├── assets/css/style.css    # Styles globaux
+│   ├── index.php               # Main redirect
+│   ├── login.php               # Login
+│   ├── register.php            # Registration / Activation
+│   ├── logout.php              # Logout
+│   ├── assets/css/style.css    # Global styles
 │   ├── admin/
-│   │   ├── dashboard.php       # Tableau de bord admin
+│   │   ├── dashboard.php       # Admin dashboard
 │   │   ├── students_management.php
 │   │   ├── books_management.php
 │   │   └── loans_management.php
 │   └── students/
-│       ├── dashboard.php       # Tableau de bord étudiant
-│       ├── books.php           # Catalogue & emprunt
+│       ├── dashboard.php       # Student dashboard
+│       ├── books.php           # Catalogue & borrowing
 │       ├── profile.php
 │       └── history.php
 ├── includes/
-│   ├── db.php                  # Configuration base de données
-│   └── auth.php                # Système d'authentification
+│   ├── db.php                  # Database configuration
+│   └── auth.php                # Authentication system
 ├── api/
 │   ├── admin/
 │   │   ├── student_management.php
@@ -110,7 +115,7 @@ bib_full_project/
 │   └── emprunt/
 │       ├── request_borrow.php
 │       └── request_reserve.php
-├── library.sql                 # Schéma complet de la BD
+├── library.sql                 # Full database schema
 ├── .env.example
 ├── README.md
 └── INSTALLATION.md
@@ -118,9 +123,9 @@ bib_full_project/
 
 ---
 
-## 📊 Base de Données
+## Database
 
-Le schéma comprend **10 tables** couvrant l'intégralité du domaine métier :
+The schema includes **10 tables** covering the full business domain:
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌──────────────┐
@@ -140,206 +145,200 @@ Le schéma comprend **10 tables** couvrant l'intégralité du domaine métier :
 └──────────────┘   └─────────┘ └─────────┘ └──────────┘
 ```
 
-| Table | Rôle |
+| Table | Role |
 |---|---|
-| `admin` | Comptes administrateurs |
-| `etudiant` | Comptes et données étudiants |
-| `livre` | Catalogue des livres |
-| `categorie` | Catégories de livres |
-| `posseder` | Relation Livre ↔ Catégorie |
-| `emprunt` | Historique des emprunts |
-| `reserver` | Réservations en file d'attente |
-| `prolongation` | Demandes de prolongation |
-| `sanction` | Sanctions (optionnel) |
-| `message` | Messagerie interne (optionnel) |
+| `admin` | Administrator accounts |
+| `etudiant` | Student accounts and data |
+| `livre` | Book catalogue |
+| `categorie` | Book categories |
+| `posseder` | Book ↔ Category relationship |
+| `emprunt` | Loan history |
+| `reserver` | Reservation queue |
+| `prolongation` | Extension requests |
+| `sanction` | Sanctions (optional module) |
+| `message` | Internal messaging (optional module) |
 
----
+### Core Flows
 
-## 🔄 Flux Principaux
-
-### Flux d'Authentification
+**Authentication flow**
 ```
-Admin crée le compte étudiant
+Admin creates student account
         ↓
-Étudiant reçoit ses identifiants
+Student receives credentials
         ↓
-Activation via register.php
+Account activated via register.php
         ↓
-Connexion → Dashboard étudiant
+Login → Student dashboard
 ```
 
-### Flux d'Emprunt
+**Borrowing flow**
 ```
-Étudiant recherche un livre
+Student searches for a book
         ↓
-   Livre disponible ?
+   Book available?
    ┌────┴────┐
-  OUI       NON
+  YES       NO
    │         │
    ▼         ▼
-Emprunt   Réservation
-14 jours  (file d'attente)
+ Borrow   Reserve
+ 14 days  (queue)
    │
    ▼
-Admin enregistre le retour
+Admin records the return
 ```
 
 ---
 
-## 🛡️ Sécurité
+## Security
 
-```php
-✅  Hachage mots de passe   →  PASSWORD_BCRYPT
-✅  Anti-injection SQL       →  Requêtes PDO préparées
-✅  Gestion des sessions     →  Sessions PHP sécurisées
-✅  Contrôle d'accès         →  RBAC (Admin / Étudiant)
-✅  Validation emails        →  FILTER_VALIDATE_EMAIL
-✅  Sanitisation des entrées →  htmlspecialchars()
-⚙️  Protection CSRF          →  À ajouter selon les besoins
-```
+| Mechanism | Implementation |
+|---|---|
+| Password hashing | `PASSWORD_BCRYPT` via `password_hash()` |
+| SQL injection prevention | 100% PDO prepared statements |
+| Session management | Secure PHP sessions |
+| Access control | RBAC — Admin / Student guards |
+| Email validation | `FILTER_VALIDATE_EMAIL` |
+| Input sanitisation | `htmlspecialchars()` on all user input |
+| CSRF protection | To be added depending on deployment exposure |
 
 ---
 
-## 🚀 Installation Rapide
+## Getting Started
 
-### Prérequis
-- PHP 7.4+
-- MySQL 5.7+
-- Apache 2.4+ avec `mod_rewrite` activé
-
-### Étapes
+**Prerequisites:** PHP 7.4+ · MySQL 5.7+ · Apache 2.4+ with `mod_rewrite` enabled
 
 ```bash
-# 1. Cloner ou extraire le projet
+# 1. Clone or extract the project
 unzip bib_full_project-complete.zip
 cd bib_full_project
 
-# 2. Importer la base de données
+# 2. Import the database
 mysql -u root -p < library.sql
 
-# 3. Configurer les credentials DB
-#    → Modifier includes/db.php avec vos paramètres
+# 3. Configure database credentials
+#    Edit includes/db.php with your parameters
 
-# 4. Accéder à l'application
+# 4. Access the application
 http://localhost/bib_full_project/public/login.php
 ```
 
-### Compte Admin par défaut
+**Default admin credentials**
 ```
-Email       : admin@test.com
-Mot de passe: admin123
+Email    : admin@test.com
+Password : admin123
 ```
 
-> ⚠️ **Important :** Changez ces identifiants dès la première connexion en production.
+> Change these credentials immediately on first login in any production environment.
+
+### Production Deployment Checklist
+
+- [ ] Update database credentials in `includes/db.php`
+- [ ] Change the default admin email and password
+- [ ] Disable PHP debug mode
+- [ ] Enable HTTPS (SSL certificate)
+- [ ] Configure automatic MySQL backups
+- [ ] Set correct file permissions (`chmod 755` for directories)
+- [ ] Test all forms and API endpoints
+- [ ] Add CSRF protection if publicly exposed
 
 ---
 
-## 🖥️ Utilisation
+## Usage
 
-### Créer un compte étudiant
-1. Se connecter en tant qu'**admin**
-2. Aller dans **Gestion des Étudiants**
-3. Cliquer sur **Ajouter un étudiant** et renseigner son email académique
-4. L'étudiant reçoit ses identifiants et s'active via `register.php`
+**Creating a student account**
+1. Log in as **admin**
+2. Go to **Student Management**
+3. Click **Add Student** and enter the academic email
+4. The student receives credentials and activates the account via `register.php`
 
-### Enregistrer un prêt
-1. L'étudiant recherche un livre depuis son espace
-2. Il clique sur **Emprunter** (si disponible) ou **Réserver**
-3. L'admin confirme le retour depuis **Gestion des Prêts**
+**Recording a loan**
+1. The student searches for a book from their space
+2. They click **Borrow** (if available) or **Reserve**
+3. The admin confirms the return from **Loan Management**
 
-### Approuver une prolongation
-1. L'étudiant soumet une demande depuis son historique
-2. L'admin la valide ou la refuse depuis le tableau de bord
+**Approving an extension**
+1. The student submits a request from their loan history
+2. The admin approves or rejects it from the dashboard
 
 ---
 
-## 🧰 Technologies Utilisées
+## Stack
 
-| Couche | Technologies |
+| Layer | Technologies |
 |---|---|
-| **Backend** | PHP 7.4+, PDO |
-| **Base de données** | MySQL 5.7+ |
-| **Frontend** | HTML5, CSS3, Tailwind CSS |
-| **JavaScript** | Vanilla JS, Fetch API |
-| **Serveur** | Apache 2.4+, .htaccess |
+| Backend | PHP 7.4+, PDO |
+| Database | MySQL 5.7+ |
+| Frontend | HTML5, CSS3, Tailwind CSS |
+| JavaScript | Vanilla JS, Fetch API |
+| Server | Apache 2.4+, `.htaccess` |
 
 ---
 
-## 🐛 Dépannage
+## Troubleshooting
 
-| Problème | Solution |
+| Problem | Solution |
 |---|---|
-| **404 sur les pages** | Vérifier la structure des dossiers et que `mod_rewrite` est actif |
-| **Erreur de connexion BD** | Vérifier les credentials dans `includes/db.php` |
-| **Images non affichées** | Créer le dossier `public/assets/images/books/` |
-| **Session non conservée** | Redémarrer Apache et vérifier `session.save_path` |
-| **Page blanche** | Activer `display_errors` en dev : `ini_set('display_errors', 1)` |
+| 404 on pages | Check folder structure and confirm `mod_rewrite` is active |
+| Database connection error | Verify credentials in `includes/db.php` |
+| Images not displayed | Create the `public/assets/images/books/` directory |
+| Session not persisted | Restart Apache and check `session.save_path` |
+| Blank page | Enable `display_errors` in dev: `ini_set('display_errors', 1)` |
 
 ---
 
-## 📦 Checklist Déploiement Production
+## Roadmap
 
-- [ ] Modifier les credentials de la base de données dans `includes/db.php`
-- [ ] Changer l'email et le mot de passe admin par défaut
-- [ ] Désactiver le mode debug PHP
-- [ ] Activer **HTTPS** (certificat SSL)
-- [ ] Configurer les backups automatiques MySQL
-- [ ] Vérifier les permissions des fichiers (`chmod 755` pour les dossiers)
-- [ ] Tester tous les formulaires et endpoints API
-- [ ] Ajouter la protection **CSRF** si exposition publique
-
----
-
-## 🗺️ Roadmap
-
-Les évolutions envisagées pour les prochaines versions :
-
-- [ ] **Notifications email** automatiques pour les retours en retard
-- [ ] **Système d'amendes** (`amende` table + interface admin)
-- [ ] **Export PDF/Excel** des statistiques du tableau de bord
-- [ ] **API REST documentée** (Swagger/OpenAPI)
-- [ ] **Recherche avancée** avec filtres multiples et pagination
-- [ ] **Mode mobile-first** amélioré (PWA)
-- [ ] **Logs d'audit** — traçabilité de toutes les actions admin
-- [ ] **Intégration LDAP** pour l'authentification via annuaire universitaire
+- [x] Full MVC architecture with role-based middleware guards
+- [x] Dual Admin / Student interface on a single application
+- [x] AJAX-powered borrowing and reservation workflow
+- [x] Loan lifecycle with extension request management
+- [x] Admin panel with statistics, CRUD, and user management
+- [ ] Automatic email notifications for overdue returns
+- [ ] Fine management system (table + admin interface)
+- [ ] PDF / Excel export for dashboard statistics
+- [ ] Documented REST API (Swagger / OpenAPI)
+- [ ] Advanced search with multi-filter and pagination
+- [ ] Improved mobile-first layout (PWA)
+- [ ] Audit logs — full traceability of admin actions
+- [ ] LDAP integration for university directory authentication
 
 ---
 
-## 👨‍💻 Pour les Développeurs
+## For Developers
 
-### Ajouter une nouvelle fonctionnalité
+**Adding a new feature**
 
 ```
-1. Créer la table BD si nécessaire   →  library.sql
-2. Créer l'API endpoint              →  api/<module>/action.php
-3. Créer la page UI correspondante   →  public/<role>/page.php
-4. Ajouter le lien dans le dashboard →  public/<role>/dashboard.php
+1. Create the DB table if needed     →  library.sql
+2. Create the API endpoint           →  api/<module>/action.php
+3. Create the corresponding UI page  →  public/<role>/page.php
+4. Add the link in the dashboard     →  public/<role>/dashboard.php
 ```
 
-**Exemple — Ajouter la gestion des amendes :**
+**Example — Adding fine management:**
 ```
-1. Ajouter table `amende` dans library.sql
-2. Créer api/admin/penalty_management.php
-3. Créer public/admin/penalties.php
-4. Ajouter le lien dans public/admin/dashboard.php
+1. Add table `amende` in library.sql
+2. Create api/admin/penalty_management.php
+3. Create public/admin/penalties.php
+4. Add the link in public/admin/dashboard.php
 ```
 
-### Points d'apprentissage couverts
-- Architecture MVC simple avec PHP natif
-- API REST sans framework
-- Authentification sécurisée (BCRYPT + Sessions)
-- CRUD avec PDO et requêtes préparées
-- Fetch API JavaScript pour les appels asynchrones
-- Tailwind CSS pour le styling rapide
+**Learning points covered by this project**
+- Simple MVC architecture with native PHP
+- REST API without a framework
+- Secure authentication (BCRYPT + Sessions)
+- CRUD with PDO and prepared statements
+- JavaScript Fetch API for asynchronous calls
+- Tailwind CSS for rapid UI styling
 
 ---
 
-## 📄 Licence
+## License
 
-Projet open source — Libre d'utilisation, de modification et de distribution.
+Open source — free to use, modify, and distribute.
 
 ---
 
 <div align="center">
-  <sub>Construit avec ❤️ pour la gestion intelligente des bibliothèques universitaires.</sub>
+  <sub>Built for intelligent university library management.</sub>
 </div>
